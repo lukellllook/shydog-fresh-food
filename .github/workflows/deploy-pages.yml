@@ -35,8 +35,10 @@ jobs:
         env:
           H5_PUBLIC_PATH: /shydog-fresh-food/
 
-      - name: Disable Jekyll
-        run: touch dist/.nojekyll
+      - name: Add Pages fallback files
+        run: |
+          touch dist/.nojekyll
+          cp dist/index.html dist/404.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

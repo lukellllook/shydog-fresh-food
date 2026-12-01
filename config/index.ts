@@ -8,6 +8,8 @@ const distRoot = path.resolve(__dirname, '..', 'dist')
 
 // GitHub Pages 部署在仓库子路径下，构建时通过 H5_PUBLIC_PATH 覆盖
 const h5PublicPath = process.env.H5_PUBLIC_PATH || '/'
+// 路由 basename 与资源前缀保持一致（去掉末尾斜杠），避免子路径下路由失效
+const h5Basename = h5PublicPath.replace(/\/$/, '') || '/'
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
 export default defineConfig<'webpack5'>(async (merge) => {
@@ -76,7 +78,8 @@ export default defineConfig<'webpack5'>(async (merge) => {
       publicPath: h5PublicPath,
       staticDirectory: 'static',
       router: {
-        mode: 'hash'
+        mode: 'browser',
+        basename: h5Basename
       },
       output: {
         filename: 'js/[name].[hash:8].js',
