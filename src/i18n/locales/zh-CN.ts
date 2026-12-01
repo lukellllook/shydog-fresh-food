@@ -89,7 +89,7 @@ const zhCN: Dict = {
   calcEmptyRecipe: '还没有食材',
   calcEmptyRecipeHint: '从营养数据库加入第一样食材吧。',
   calcPickerTitle: '选择食材',
-  calcPickerHint: '点击加入 100g，可回到清单调整份量。',
+  calcPickerHint: '点击加入 100g，再次点击可取消。',
   calcPickerAdded: '已加入 {name}',
   calcPickerSelected: '已加入',
   calcPickerForbidden: '禁忌',

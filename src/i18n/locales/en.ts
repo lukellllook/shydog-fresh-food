@@ -89,7 +89,7 @@ const en: Dict = {
   calcEmptyRecipe: 'No ingredients yet',
   calcEmptyRecipeHint: 'Add your first ingredient from the nutrition database.',
   calcPickerTitle: 'Choose ingredient',
-  calcPickerHint: 'Tap to add 100g, then adjust the amount in the list.',
+  calcPickerHint: 'Tap to add 100g, tap again to remove.',
   calcPickerAdded: '{name} added',
   calcPickerSelected: 'Added',
   calcPickerForbidden: 'Avoid',

@@ -235,16 +235,13 @@ export default function Calculator() {
     setEntries((prev) => prev.filter((entry) => entry.ingredientId !== ingredientId))
   }
 
-  const addIngredient = (item: Ingredient) => {
-    setEntries((prev) => {
-      const exists = prev.some((entry) => entry.ingredientId === item.id)
-      if (exists) {
-        return prev.map((entry) =>
-          entry.ingredientId === item.id ? { ...entry, grams: entry.grams + 100 } : entry
-        )
-      }
-      return [...prev, { ingredientId: item.id, grams: 100 }]
-    })
+  const toggleIngredient = (item: Ingredient) => {
+    const exists = entries.some((entry) => entry.ingredientId === item.id)
+    if (exists) {
+      removeEntry(item.id)
+      return
+    }
+    setEntries((prev) => [...prev, { ingredientId: item.id, grams: 100 }])
     Taro.showToast({
       title: t('calcPickerAdded', { name: localizeName(item.names, lang) }),
       icon: 'none',
@@ -589,7 +586,7 @@ export default function Calculator() {
       <IngredientPicker
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}
-        onPick={addIngredient}
+        onPick={toggleIngredient}
         disabledIds={forbiddenIds}
         selectedIds={entries.map((entry) => entry.ingredientId)}
       />

@@ -87,7 +87,7 @@ const zhTW = {
   calcEmptyRecipe: '還沒有食材',
   calcEmptyRecipeHint: '從營養資料庫加入第一樣食材吧。',
   calcPickerTitle: '選擇食材',
-  calcPickerHint: '點擊加入 100g，可回到清單調整份量。',
+  calcPickerHint: '點擊加入 100g，再次點擊可取消。',
   calcPickerAdded: '已加入 {name}',
   calcPickerSelected: '已加入',
   calcPickerForbidden: '禁忌',
