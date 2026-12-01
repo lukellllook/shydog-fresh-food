@@ -1,0 +1,116 @@
+.add-inline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: #fff1e7;
+  color: #d96a3c;
+  font-size: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.add-inline__plus {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.dog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dog-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  border-radius: 34px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(183, 126, 84, 0.09);
+}
+
+.dog-card__avatar {
+  width: 112px;
+  height: 112px;
+  flex: 0 0 112px;
+  border-radius: 32px;
+  background: #fff1e2;
+  background-image: linear-gradient(145deg, #fff4e8 0%, #ffead8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 62px;
+}
+
+.dog-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dog-card__name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dog-card__name {
+  font-size: 34px;
+  font-weight: 800;
+  color: #33261f;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dog-card__gender {
+  font-size: 24px;
+  font-weight: 700;
+  color: #e08a5e;
+}
+
+.dog-card__breed {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+  color: #a08c7f;
+}
+
+.dog-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.dog-card__chips .chip {
+  font-size: 19px;
+  padding: 6px 14px;
+}
+
+.dog-card__kcal {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.dog-card__kcal-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ef6234;
+  line-height: 1.1;
+}
+
+.dog-card__kcal-unit {
+  font-size: 18px;
+  color: #c39f8a;
+}
+
+.dog-empty__btn {
+  margin-top: 28px;
+}

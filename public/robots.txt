@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lukellllook.github.io/shydog-fresh-food/sitemap.xml
