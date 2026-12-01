@@ -56,7 +56,7 @@ H5_PUBLIC_PATH=/shydog-fresh-food/ npm run build:h5
 - 完整的 `title` / `description` / `keywords` / canonical，以及 Open Graph、Twitter Card。
 - `WebApplication` 结构化数据（JSON-LD），声明免费、多语言与功能列表。
 - [`public/robots.txt`](public/robots.txt) 与 [`public/sitemap.xml`](public/sitemap.xml) 在构建时复制到产物根目录。
-- 使用 browser 路由（URL 无 `#`），构建时额外生成 `404.html` 作为 GitHub Pages 的深链接回退。
+- 站点采用 hash 路由，所有页面共享同一入口，便于静态托管。
 
 ## 目录结构
 
