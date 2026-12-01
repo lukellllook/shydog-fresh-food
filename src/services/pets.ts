@@ -32,35 +32,38 @@ export interface SavedRecipe {
   savedAt: number
 }
 
-export const DEFAULT_RECIPE: RecipeEntry[] = [
-  { ingredientId: 'ing-002', grams: 355 },
-  { ingredientId: 'ing-082', grams: 119 },
-  { ingredientId: 'ing-051', grams: 58 },
-  { ingredientId: 'ing-035', grams: 63 },
-  { ingredientId: 'ing-031', grams: 8 },
-  { ingredientId: 'ing-117', grams: 4 },
-  { ingredientId: 'ing-095', grams: 1 },
-]
+export const DEFAULT_RECIPE: RecipeEntry[] = []
 
-// 舊版大份量預設配方，載入時若資料仍是它，自動升級為 8 公斤狗的預設
-const LEGACY_DEFAULT_RECIPE: RecipeEntry[] = [
-  { ingredientId: 'ing-002', grams: 1290 },
-  { ingredientId: 'ing-082', grams: 433 },
-  { ingredientId: 'ing-051', grams: 210 },
-  { ingredientId: 'ing-035', grams: 230 },
-  { ingredientId: 'ing-031', grams: 30 },
-  { ingredientId: 'ing-117', grams: 13 },
-  { ingredientId: 'ing-095', grams: 5 },
+// 舊版預設配方，載入時若資料仍是它，自動清空為空白菜單
+const LEGACY_DEFAULT_RECIPES: RecipeEntry[][] = [
+  [
+    { ingredientId: 'ing-002', grams: 355 },
+    { ingredientId: 'ing-082', grams: 119 },
+    { ingredientId: 'ing-051', grams: 58 },
+    { ingredientId: 'ing-035', grams: 63 },
+    { ingredientId: 'ing-031', grams: 8 },
+    { ingredientId: 'ing-117', grams: 4 },
+    { ingredientId: 'ing-095', grams: 1 },
+  ],
+  [
+    { ingredientId: 'ing-002', grams: 1290 },
+    { ingredientId: 'ing-082', grams: 433 },
+    { ingredientId: 'ing-051', grams: 210 },
+    { ingredientId: 'ing-035', grams: 230 },
+    { ingredientId: 'ing-031', grams: 30 },
+    { ingredientId: 'ing-117', grams: 13 },
+    { ingredientId: 'ing-095', grams: 5 },
+  ],
 ]
 
 function isLegacyDefaultRecipe(entries: RecipeEntry[]): boolean {
-  return (
-    entries.length === LEGACY_DEFAULT_RECIPE.length &&
-    entries.every(
-      (entry, index) =>
-        entry.ingredientId === LEGACY_DEFAULT_RECIPE[index].ingredientId &&
-        entry.grams === LEGACY_DEFAULT_RECIPE[index].grams
-    )
+  return LEGACY_DEFAULT_RECIPES.some(
+    (recipe) =>
+      entries.length === recipe.length &&
+      entries.every(
+        (entry, index) =>
+          entry.ingredientId === recipe[index].ingredientId && entry.grams === recipe[index].grams
+      )
   )
 }
 
