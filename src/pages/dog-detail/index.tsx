@@ -192,6 +192,7 @@ export default function DogDetail() {
             )}
             {savedRecipe ? (
               <Text className='saved-list__meta'>
+                {t('dogSavedRecipeDays', { days: savedRecipe.days })} ·{' '}
                 {t('homeRecipeSummary', {
                   count: savedRecipe.entries.length,
                   weight: roundTo(computeTotals(savedRecipe.entries).weight),

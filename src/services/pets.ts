@@ -28,6 +28,7 @@ export const AVATAR_OPTIONS = ['🐶', '🐕', '🦮', '🐩', '🐾', '🦴', '
 
 export interface SavedRecipe {
   entries: RecipeEntry[]
+  days: number
   savedAt: number
 }
 
@@ -223,16 +224,25 @@ export function loadSavedRecipe(): SavedRecipe | null {
     if (!raw || typeof raw !== 'object' || !Array.isArray(raw.entries)) return null
     const entries = sanitizeEntries(raw.entries)
     if (!entries.length) return null
-    return { entries, savedAt: Number(raw.savedAt) || 0 }
+    const days = Number(raw.days)
+    return {
+      entries,
+      days: Number.isFinite(days) && days > 0 ? days : 1,
+      savedAt: Number(raw.savedAt) || 0,
+    }
   } catch {
     return null
   }
 }
 
-export function saveSavedRecipe(entries: RecipeEntry[]): SavedRecipe | null {
+export function saveSavedRecipe(entries: RecipeEntry[], days: number): SavedRecipe | null {
   const clean = sanitizeEntries(entries)
   if (!clean.length) return null
-  const next: SavedRecipe = { entries: clean, savedAt: Date.now() }
+  const next: SavedRecipe = {
+    entries: clean,
+    days: Number.isFinite(days) && days > 0 ? days : 1,
+    savedAt: Date.now(),
+  }
   try {
     Taro.setStorageSync(SAVED_RECIPE_KEY, next)
     return next

@@ -130,7 +130,7 @@ export default function Calculator() {
   const [pets, setPets] = useState<Pet[]>(() => listPets())
   const [selectedPetId, setSelectedPetId] = useState<string>(() => loadActivePetId())
   const [cookedWeight, setCookedWeight] = useState(0)
-  const [days, setDays] = useState(1)
+  const [days, setDays] = useState(() => loadSavedRecipe()?.days ?? 1)
   const [savedAt, setSavedAt] = useState(() => loadSavedRecipe()?.savedAt ?? 0)
 
   useDidShow(() => {
@@ -214,7 +214,7 @@ export default function Calculator() {
   }
 
   const saveIngredientList = () => {
-    const saved = saveSavedRecipe(entries)
+    const saved = saveSavedRecipe(entries, days)
     if (!saved) {
       Taro.showToast({ title: t('calcEmptyRecipe'), icon: 'none' })
       return

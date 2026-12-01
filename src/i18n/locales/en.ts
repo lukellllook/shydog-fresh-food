@@ -80,6 +80,7 @@ const en: Dict = {
   dogSavedRecipeTitle: 'Saved ingredient list',
   dogSavedRecipeAt: 'Saved {date}',
   dogSavedRecipeEmpty: 'No ingredient list saved yet',
+  dogSavedRecipeDays: '{days}-day batch',
   calcDogNeedDays: '{days}-day need',
   calcTotalKcal: 'Total kcal',
   calcIngredients: 'Ingredients',

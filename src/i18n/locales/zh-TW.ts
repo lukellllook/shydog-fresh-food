@@ -78,6 +78,7 @@ const zhTW = {
   dogSavedRecipeTitle: '已保存食材清單',
   dogSavedRecipeAt: '保存於 {date}',
   dogSavedRecipeEmpty: '尚未保存食材清單',
+  dogSavedRecipeDays: '份量天數 {days} 天',
   calcDogNeedDays: '{days} 天需求',
   calcTotalKcal: '已選食材總熱量',
   calcIngredients: '食材清單',

@@ -80,6 +80,7 @@ const zhCN: Dict = {
   dogSavedRecipeTitle: '已保存食材清单',
   dogSavedRecipeAt: '保存于 {date}',
   dogSavedRecipeEmpty: '尚未保存食材清单',
+  dogSavedRecipeDays: '份量天数 {days} 天',
   calcDogNeedDays: '{days} 天需求',
   calcTotalKcal: '已选食材总热量',
   calcIngredients: '食材清单',
